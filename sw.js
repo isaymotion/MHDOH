@@ -1,8 +1,8 @@
 // Offline cache. Bump CACHE whenever any file below changes so clients refresh.
 const PREFIX = 'mhpt-';   // only this app's own caches: other isaymotion apps share this origin's cache storage
-const CACHE = PREFIX + 'v1.1.0';
+const CACHE = PREFIX + 'v1.2.0';
 const FILES = ['./js/offline.js', './offline-files.json', 
-  './', 'index.html', 'css/styles.css', 'js/app.js', 'js/store.js', 'js/router.js',
+  './', 'index.html', 'css/styles.css', 'js/app.js', 'js/store.js', 'js/display.js', 'js/router.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   ...['meta', 'sections', 'glossary', 'questions', 'lessons', 'flashcards', 'scenarios', 'paths', 'checklist', 'comparison'].map((n) => `data/${n}.json`),
 ];

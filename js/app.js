@@ -687,9 +687,6 @@ addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredIns
 // ---------- theme ----------
 function applyTheme(t) {
   document.documentElement.dataset.theme = t;
-  const b = document.getElementById('btn-theme');
-  b.textContent = t === 'dark' ? '☀' : '☾';
-  b.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.content = t === 'dark' ? '#0b1f1d' : '#0f766e';
 }
@@ -712,16 +709,12 @@ async function boot() {
 
   document.getElementById('btn-back').onclick = router.back;
   document.getElementById('btn-fwd').onclick = router.forward;
-  document.getElementById('btn-theme').onclick = () => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    setTheme(next);
-    applyTheme(next);
-  };
   document.getElementById('foot-note').textContent = D.meta.disclaimer;
   router.init(render);
 }
 
 applyTheme(document.documentElement.dataset.theme || 'light');
+window.DisplaySheet.init({ button: document.getElementById('btn-theme'), prefix: 'mhpt.', modes: [['light', 'Light'], ['dark', 'Dark']], getTheme: () => document.documentElement.dataset.theme, setTheme: (v) => { setTheme(v); applyTheme(v); } });
 boot();
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {

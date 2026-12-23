@@ -109,3 +109,7 @@ fieldset.card legend { font-weight: 700; padding: 0 .4rem; } .check { margin: .6
   body { background: #fff; color: #000; } textarea { border: none; }
 }
 @media (prefers-reduced-motion: no-preference) { .bar span { transition: width .3s; } }
+
+/* Aa button and Display sheet (js/display.js) */
+:root{--ds-bg:var(--surface);--ds-ink:var(--text);--ds-line:var(--line);--ds-on:var(--accent);--ds-onink:var(--surface)}
+.top .icon-btn{border-color:transparent;background:transparent;min-width:44px;min-height:44px}
