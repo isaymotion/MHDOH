@@ -17,6 +17,7 @@ A study app for three Philippine mental health policy documents:
 - **Scenarios:** three branching practice cases (emergency restraint, confidentiality, an LGU starting CBMH)
 - **Learning paths** for seven roles
 - **Tools:** LGU readiness checklist, action plan builder (Annex D outline, export to Markdown), side-by-side comparison
+- **How to Use** (page menu and footer, `#/how-to-use`): short guides to each part of the app, with a guided tour on the real screens. The words and steps are in `data/howto.js`; `js/tour.js` is the shared engine and is the same file in every app.
 - **Glossary** and a **progress dashboard** (stored in your browser only)
 - Light and dark mode, working Back and Forward buttons, offline use, installable on phones and desktops
 - English only. No tracking, no accounts, no server.

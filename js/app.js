@@ -46,6 +46,7 @@ const routes = [
   [/^\/tools\/compare$/, viewCompare],
   [/^\/progress$/, viewProgress],
   [/^\/about$/, viewAbout],
+  [/^\/how-to-use(?:\/([\w-]+))?$/, viewHowTo],
 ];
 
 function render(path) {
@@ -71,7 +72,7 @@ function updateChrome(path) {
     a.classList.toggle('on', on);
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
-  const titles = { '/': 'Home', '/learn': 'Learn', '/explore': 'Explorer', '/glossary': 'Glossary', '/quiz': 'Quiz', '/flash': 'Flashcards', '/scenarios': 'Scenarios', '/paths': 'Paths', '/tools': 'Tools', '/progress': 'Progress', '/about': 'About' };
+  const titles = { '/': 'Home', '/learn': 'Learn', '/explore': 'Explorer', '/glossary': 'Glossary', '/quiz': 'Quiz', '/flash': 'Flashcards', '/scenarios': 'Scenarios', '/paths': 'Paths', '/tools': 'Tools', '/progress': 'Progress', '/about': 'About', '/how-to-use': 'How to Use' };
   document.title = `${titles[top] || 'Not found'} · ${D.meta ? D.meta.app.name : 'MH Policy Trainer'}`;
 }
 
@@ -657,6 +658,11 @@ function viewProgress() {
     try { store.replace(JSON.parse(await f.text())); viewProgress(); } catch { alert('That file could not be read as progress data.'); }
   };
   document.getElementById('rst').onclick = () => { if (confirm('Erase all progress, checklist ticks and your action plan draft?')) { store.reset(); viewProgress(); } };
+}
+
+// ---------- how to use (words in data/howto.js, engine in js/tour.js) ----------
+function viewHowTo(m) {
+  main.innerHTML = window.HowTo ? window.HowTo.page(m[1]) : '';
 }
 
 // ---------- about ----------

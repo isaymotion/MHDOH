@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 (2026-12-24)
+- How to Use guide: short instructions for each part of the app with a guided tour on the real screens.
+  In the page menu and at the bottom of every page (`#/how-to-use`). Words in `data/howto.js`, shared engine in `js/tour.js`.
+
 ## 1.2.0 (2026-12-23)
 - Aa button in the top bar: text size and light or dark mode in one Display sheet.
 

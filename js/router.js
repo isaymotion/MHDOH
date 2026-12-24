@@ -25,6 +25,7 @@ export function go(path) {
   max = cur;
   history.pushState({ i: cur }, '', '#' + path);
   changed();
+  dispatchEvent(new HashChangeEvent('hashchange'));   // pushState is silent; the How to Use card and Display sheet listen for this
 }
 
 // Replace the current entry (used for redirects, so Back does not bounce).

@@ -113,3 +113,6 @@ fieldset.card legend { font-weight: 700; padding: 0 .4rem; } .check { margin: .6
 /* Aa button and Display sheet (js/display.js) */
 :root{--ds-bg:var(--surface);--ds-ink:var(--text);--ds-line:var(--line);--ds-on:var(--accent);--ds-onink:var(--surface)}
 .top .icon-btn{border-color:transparent;background:transparent;min-width:44px;min-height:44px}
+/* How to Use (js/tour.js): this app's colours under the names the shared tour expects */
+.hw-page, .hw-layer, .hw-offer { --ink: var(--text); --ink-2: var(--muted); --ink-3: var(--muted); --rule: var(--line); --tint: var(--accent-soft); --focus: var(--accent); }
+.foot-help a { display: inline-block; padding: .6rem 0; font-size: 1rem; font-weight: 700; }
